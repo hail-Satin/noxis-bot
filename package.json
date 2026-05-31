@@ -1,0 +1,23 @@
+{
+  "name": "noxis-bot",
+  "version": "1.0.0",
+  "description": "Discord bot for music, GIFs, polls and reminders",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js"
+  },
+  "dependencies": {
+    "@discordjs/opus": "^0.10.0",
+    "@discordjs/voice": "^0.19.2",
+    "@distube/ytdl-core": "^4.16.12",
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5",
+    "ffmpeg-static": "^5.2.0",
+    "node-fetch": "^2.7.0",
+    "play-dl": "^1.9.7",
+    "youtube-sr": "^4.3.12",
+    "yt-dlp-exec": "^1.0.2"
+  }
+}

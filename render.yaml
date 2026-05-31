@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: noxis-bot
+    runtime: node
+    buildCommand: pip install yt-dlp && npm install
+    startCommand: npm start
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: KLIPY_API_KEY
+        sync: false
