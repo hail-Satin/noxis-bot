@@ -120,12 +120,14 @@ class GuildQueue {
     try {
       this._killCurrentStream();
 
+      const trackTitle = this.current.title; // capture before async events fire
+
       const ytdlpChild = spawn('yt-dlp', [
         this.current.url,
         '-f', 'bestaudio',
         '-o', '-',
-        '--quiet',
         '--no-playlist',
+        '--js-runtimes', 'nodejs', // use Node.js (on PATH) for YouTube JS extraction
       ]);
 
       const ffmpegChild = spawn(ffmpegPath, [
@@ -144,7 +146,28 @@ class GuildQueue {
 
       ytdlpChild.stdout.pipe(ffmpegChild.stdin);
 
-      ytdlpChild.stderr.on('data', d => console.error('[yt-dlp]', d.toString().trim()));
+      // Collect stderr to detect specific failure reasons
+      let ytdlpStderr = '';
+      ytdlpChild.stderr.on('data', d => {
+        const msg = d.toString().trim();
+        ytdlpStderr += msg;
+        if (!msg.startsWith('WARNING')) console.error('[yt-dlp]', msg);
+      });
+
+      ytdlpChild.on('close', code => {
+        if (code !== 0 && this.textChannel) {
+          let reason = `Couldn't play **${trackTitle}** — skipping.`;
+          if (ytdlpStderr.includes('Sign in to confirm your age') || ytdlpStderr.includes('age')) {
+            reason = `**${trackTitle}** is age-restricted and can't be played. Try a different version.`;
+          } else if (ytdlpStderr.includes('Private video')) {
+            reason = `**${trackTitle}** is a private video.`;
+          } else if (ytdlpStderr.includes('not available')) {
+            reason = `**${trackTitle}** is not available.`;
+          }
+          this.textChannel.send(reason);
+        }
+      });
+
       // Suppress trailer errors that occur when the stream is intentionally killed
       ffmpegChild.stderr.on('data', d => {
         const msg = d.toString().trim();

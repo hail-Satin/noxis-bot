@@ -27,8 +27,6 @@ module.exports = {
     const res = await fetch(url);
     const json = await res.json();
 
-    console.log('[gif] raw response:', JSON.stringify(json, null, 2).slice(0, 1000));
-
     const results = json.data?.data;
     if (!results?.length) {
       return interaction.editReply({
@@ -37,10 +35,7 @@ module.exports = {
     }
 
     const pick = results[Math.floor(Math.random() * results.length)];
-    console.log('[gif] picked item keys:', Object.keys(pick));
-    console.log('[gif] files:', JSON.stringify(pick.files));
-    const gifUrl = pick.files?.gif;
-    console.log('[gif] gifUrl:', gifUrl);
+    const gifUrl = pick.file?.hd?.gif?.url;
 
     const embed = new EmbedBuilder()
       .setColor(0x9b59b6)
