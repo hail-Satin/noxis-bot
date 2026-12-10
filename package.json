@@ -9,6 +9,7 @@
     "deploy": "node src/deploy-commands.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.128.0",
     "@discordjs/opus": "^0.10.0",
     "@discordjs/voice": "^0.19.2",
     "@distube/ytdl-core": "^4.16.12",

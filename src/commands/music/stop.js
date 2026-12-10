@@ -1,5 +1,6 @@
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 const { getQueue, deleteQueue } = require('../../utils/MusicQueue');
+const { getRecorder } = require('../../utils/SessionRecorder');
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -15,8 +16,11 @@ module.exports = {
       });
     }
     deleteQueue(interaction.guildId);
+    const message = getRecorder(interaction.guildId)
+      ? 'Stopped music. Still recording the session.'
+      : 'Stopped and left the channel.';
     await interaction.reply({
-      embeds: [new EmbedBuilder().setColor(0x1db954).setDescription('Stopped and left the channel.')],
+      embeds: [new EmbedBuilder().setColor(0x1db954).setDescription(message)],
     });
   },
 };

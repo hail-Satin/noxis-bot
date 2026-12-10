@@ -16,10 +16,14 @@ module.exports = {
         .setColor(0xe74c3c)
         .setDescription('Something went wrong running that command.');
       const reply = { embeds: [embed], ephemeral: true };
-      if (interaction.replied || interaction.deferred) {
-        await interaction.followUp(reply);
-      } else {
-        await interaction.reply(reply);
+      try {
+        if (interaction.replied || interaction.deferred) {
+          await interaction.followUp(reply);
+        } else {
+          await interaction.reply(reply);
+        }
+      } catch (replyErr) {
+        console.error(`Failed to send error reply for /${interaction.commandName}:`, replyErr);
       }
     }
   },

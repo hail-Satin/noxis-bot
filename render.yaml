@@ -2,7 +2,7 @@ services:
   - type: worker
     name: noxis-bot
     runtime: node
-    buildCommand: pip install yt-dlp && npm install
+    buildCommand: pip install -U "yt-dlp[default]" && npm install
     startCommand: npm start
     envVars:
       - key: DISCORD_TOKEN

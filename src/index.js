@@ -2,6 +2,15 @@ require('dotenv').config();
 const { Client, GatewayIntentBits, Collection } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
+const { updateYtdlp } = require('./utils/updateYtdlp');
+
+// Write YouTube cookies to a temp file if configured (needed on datacenter IPs)
+const COOKIES_PATH = path.join(os.tmpdir(), 'yt-cookies.txt');
+if (process.env.YOUTUBE_COOKIES) {
+  fs.writeFileSync(COOKIES_PATH, Buffer.from(process.env.YOUTUBE_COOKIES, 'base64').toString('utf8'));
+  console.log('YouTube cookies loaded.');
+}
 
 const client = new Client({
   intents: [
@@ -39,4 +48,5 @@ for (const file of eventFiles) {
   }
 }
 
-client.login(process.env.DISCORD_TOKEN);
+// Update before going online, so nothing is using yt-dlp while it's being replaced
+updateYtdlp().then(() => client.login(process.env.DISCORD_TOKEN));

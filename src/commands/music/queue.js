@@ -4,6 +4,8 @@ const { formatDuration } = require('../../utils/formatDuration');
 
 const PAGE_SIZE = 10;
 
+const LOOP_LABELS = { off: 'Off', track: 'Track', queue: 'Queue' };
+
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('queue')
@@ -36,7 +38,7 @@ module.exports = {
         { name: 'Now Playing', value: `[${queue.current.title}](${queue.current.url}) — ${formatDuration(queue.current.duration)}` },
         { name: `Up Next (${queue.tracks.length} tracks)`, value: upcoming },
       )
-      .setFooter({ text: `Page ${page + 1} of ${totalPages}` });
+      .setFooter({ text: `Page ${page + 1} of ${totalPages} · Loop: ${LOOP_LABELS[queue.loopMode]}` });
 
     await interaction.reply({ embeds: [embed] });
   },
